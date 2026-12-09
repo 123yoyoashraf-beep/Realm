@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0d1a">
+<title>REALM — مختبر التتبع</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas></div>
+<div id="hudL"><b>REALM Lab</b> · <span id="stats">—</span></div>
+<div id="hudR"><span id="chips">—</span></div>
+<div id="cards"><div class="hc off" id="c0"></div><div class="hc off" id="c1"></div></div>
+<div id="btns"><button id="bSet">الإعدادات</button><button id="bFs">ملء الشاشة</button></div>
+<div id="recdot" hidden>● REC — اضغط للإيقاف</div>
+<div id="toast"></div>
+<div id="rot">قلّب الهاتف أفقياً للحصول على أفضل عرض</div>
+
+<div id="start"><div class="card">
+  <h2>REALM — مختبر التتبع (المرحلة 1)</h2>
+  <p>ضع الهاتف أفقياً على حامل أو طاولة، وقف على بُعد نحو متر، وتأكد من إضاءة جيدة على يديك. ارفع يديك أمام الكاميرا بعد التشغيل.</p>
+  <ul id="checks"></ul>
+  <button id="go">تشغيل الكاميرا والتتبع</button>
+  <div id="startLog"></div>
+  <p class="mu">الفيديو يُعالج على جهازك فقط ولا يُرسل لأي مكان. أول تشغيل يحتاج إنترنت لتحميل نموذج اليد (بعدها يُخزَّن).</p>
+</div></div>
+
+<aside id="panel" hidden>
+  <h3>الإعدادات</h3>
+  <div class="row"><button data-p="high">جودة عالية</button><button data-p="mid">متوسطة</button><button data-p="low">منخفضة</button></div>
+  <label>دقة الكاميرا <select id="sRes"><option value="1280x720">1280×720</option><option value="640x480">640×480</option><option value="320x240">320×240</option></select></label>
+  <label>الكاميرا <select id="sFacing"><option value="user">الأمامية</option><option value="environment">الخلفية</option></select></label>
+  <label>تتبع كل <select id="sStride"><option value="1">كل إطار</option><option value="2">كل إطارين</option><option value="3">كل 3 إطارات</option></select></label>
+  <label>المعالج <select id="sDel"><option value="GPU">GPU</option><option value="CPU">CPU</option></select></label>
+  <label>حساسية الكشف <select id="sConf"><option value="0.3">عالية (0.3)</option><option value="0.5">عادية (0.5)</option><option value="0.7">صارمة (0.7)</option></select></label>
+  <label><input type="checkbox" id="kMirror"> مرآة</label>
+  <label><input type="checkbox" id="kVideo"> عرض الفيديو</label>
+  <label><input type="checkbox" id="kSkel"> عرض الهيكل</label>
+  <label><input type="checkbox" id="kAuto"> خفض الجودة تلقائياً عند البطء</label>
+  <h3>تسجيل الحركة</h3>
+  <p class="mu">سجّل حركة (مثل رمي أو دوران) وأرسل لي الملف لأضبط التعرف عليها في المرحلة 2.</p>
+  <input id="rLabel" placeholder="اسم الحركة (مثال: رمي سريع)">
+  <label>المدة <select id="rDur"><option value="8">8 ثوانٍ</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option></select></label>
+  <div class="row"><button id="rGo">ابدأ (بعد 3 ثوانٍ)</button></div>
+  <div id="rSt" class="mu">لا يوجد تسجيل</div>
+  <div class="row"><button id="rShare" disabled>مشاركة الملف</button><button id="rSave" disabled>حفظ الملف</button></div>
+  <h3>التشخيص</h3>
+  <pre id="diag"></pre>
+  <div class="row"><button id="dCopy">نسخ التقرير</button><button id="dClear">مسح الذاكرة المؤقتة</button></div>
+  <button id="pClose" class="ghost">إغلاق</button>
+</aside>
+<script type="module" src="main.js"></script>
+</body>
+</html>
