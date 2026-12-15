@@ -10,42 +10,59 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas></div>
-<div id="hudL"><b>REALM Lab</b> · <span id="stats">—</span></div>
+<div id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="gl"></canvas><canvas id="ov"></canvas></div>
+<div id="hudL"><b>REALM Lab</b> <span class="mu" id="ver"></span> · <span id="stats">—</span></div>
 <div id="hudR"><span id="chips">—</span></div>
 <div id="cards"><div class="hc off" id="c0"></div><div class="hc off" id="c1"></div></div>
-<div id="btns"><button id="bSet">الإعدادات</button><button id="bFs">ملء الشاشة</button></div>
+<div id="btns"><button id="bSet">الإعدادات</button><button id="bFs">ملء الشاشة</button><button id="bGame">وضع اللعبة</button><button id="bView" class="gonly">العرض: عالم</button><button id="bReset" class="gonly">إعادة</button></div>
 <div id="recdot" hidden>● REC — اضغط للإيقاف</div>
 <div id="toast"></div>
 <div id="rot">قلّب الهاتف أفقياً للحصول على أفضل عرض</div>
 
+<div id="dmg"></div>
+<div id="gHud"><div id="gBars"><div class="gbar hp"><i id="gHp"></i></div><div class="gbar en"><i id="gEn"></i></div></div>
+<div id="gTop"><span>النقاط <b id="gScore">0</b></span><span id="gLat">استجابة —</span><span id="gFps">—</span></div>
+<div id="gChips"></div><div id="gMsg"></div><div id="gLog"></div>
+<div id="gHelp">نار: اقبض يدك ~0.4ث ثم افتحها بحركة سريعة · درع: كف مفتوحة ثابتة · طاقة: اقبض اليدين معاً</div></div>
+<div id="bench" hidden><div class="bcard">
+  <b id="bTitle">اختبار مقارنة الأداء</b>
+  <div id="bMsg"></div><div id="bLive" class="mu"></div><pre id="bRes"></pre>
+  <div class="row"><button id="bApply" hidden>تطبيق الأفضل</button><button id="bShare" hidden>مشاركة النتيجة</button><button id="bCopy" hidden>نسخ النص</button><button id="bStop" class="ghost">إلغاء</button></div>
+</div></div>
+
 <div id="start"><div class="card">
-  <h2>REALM — مختبر التتبع (المرحلة 1)</h2>
-  <p>ضع الهاتف أفقياً على حامل أو طاولة، وقف على بُعد نحو متر، وتأكد من إضاءة جيدة على يديك. ارفع يديك أمام الكاميرا بعد التشغيل.</p>
+  <h2>REALM — مختبر التتبع (المرحلة 2: الأدوات والقياس)</h2>
+  <p>ضع الهاتف <b>أفقياً</b> على حامل أو طاولة، وقف على بُعد نحو متر، وتأكد من إضاءة جيدة. ارفع يديك أمام الكاميرا بعد التشغيل.</p>
   <ul id="checks"></ul>
   <button id="go">تشغيل الكاميرا والتتبع</button>
   <div id="startLog"></div>
-  <p class="mu">الفيديو يُعالج على جهازك فقط ولا يُرسل لأي مكان. أول تشغيل يحتاج إنترنت لتحميل نموذج اليد (بعدها يُخزَّن).</p>
+  <p class="mu">الفيديو يُعالج على جهازك فقط ولا يُرسل لأي مكان. أول تشغيل يحتاج إنترنت لتحميل نموذج اليد.</p>
 </div></div>
 
 <aside id="panel" hidden>
+  <h3>اختبار الأداء (stride 1 مقابل 2)</h3>
+  <p class="mu">5 مراحل × 10 ثوانٍ (حوالي دقيقة). في كل مرحلة حرّك يدك أفقياً ذهاباً وإياباً بسرعة وبشكل مستمر. بعدها يظهر جدول مقارنة وأفضل إعداد.</p>
+  <div class="row"><button id="bGo">ابدأ اختبار المقارنة</button></div>
   <h3>الإعدادات</h3>
   <div class="row"><button data-p="high">جودة عالية</button><button data-p="mid">متوسطة</button><button data-p="low">منخفضة</button></div>
-  <label>دقة الكاميرا <select id="sRes"><option value="1280x720">1280×720</option><option value="640x480">640×480</option><option value="320x240">320×240</option></select></label>
+  <label>دقة الكاميرا <select id="sRes"><option value="1280x720">1280×720</option><option value="960x540">960×540</option><option value="640x480">640×480</option><option value="480x360">480×360</option><option value="320x240">320×240</option></select></label>
   <label>الكاميرا <select id="sFacing"><option value="user">الأمامية</option><option value="environment">الخلفية</option></select></label>
-  <label>تتبع كل <select id="sStride"><option value="1">كل إطار</option><option value="2">كل إطارين</option><option value="3">كل 3 إطارات</option></select></label>
+  <label>تتبع كل <select id="sStride"><option value="1">كل إطار (stride 1)</option><option value="2">كل إطارين (stride 2)</option></select></label>
   <label>المعالج <select id="sDel"><option value="GPU">GPU</option><option value="CPU">CPU</option></select></label>
-  <label>حساسية الكشف <select id="sConf"><option value="0.3">عالية (0.3)</option><option value="0.5">عادية (0.5)</option><option value="0.7">صارمة (0.7)</option></select></label>
+  <label>حساسية الكشف <select id="sConf"><option value="0.3">عالية (0.3)</option><option value="0.4">متوسطة (0.4)</option><option value="0.5">عادية (0.5)</option><option value="0.7">صارمة (0.7)</option></select></label>
+  <label>جودة الرسوم (اللعبة) <select id="sGfx"><option value="auto">تلقائي</option><option value="high">عالية</option><option value="mid">متوسطة</option><option value="low">منخفضة</option></select></label>
   <label><input type="checkbox" id="kMirror"> مرآة</label>
   <label><input type="checkbox" id="kVideo"> عرض الفيديو</label>
   <label><input type="checkbox" id="kSkel"> عرض الهيكل</label>
-  <label><input type="checkbox" id="kAuto"> خفض الجودة تلقائياً عند البطء</label>
-  <h3>تسجيل الحركة</h3>
-  <p class="mu">سجّل حركة (مثل رمي أو دوران) وأرسل لي الملف لأضبط التعرف عليها في المرحلة 2.</p>
-  <input id="rLabel" placeholder="اسم الحركة (مثال: رمي سريع)">
+  <label><input type="checkbox" id="kSafe"> عرض الحدود الآمنة</label>
+  <label><input type="checkbox" id="kAuto"> خفض الدقة تلقائياً عند البطء (لا يتجاوز stride 2)</label>
+  <h3>تسجيل وتحليل الحركة</h3>
+  <p class="mu">بعد التسجيل يظهر تحليل فوري، وتقدر تشارك ملف JSON.</p>
+  <input id="rLabel" placeholder="اسم الحركة (مثال: مسدس-إطلاق)">
   <label>المدة <select id="rDur"><option value="8">8 ثوانٍ</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option></select></label>
   <div class="row"><button id="rGo">ابدأ (بعد 3 ثوانٍ)</button></div>
   <div id="rSt" class="mu">لا يوجد تسجيل</div>
+  <pre id="rSum"></pre>
   <div class="row"><button id="rShare" disabled>مشاركة الملف</button><button id="rSave" disabled>حفظ الملف</button></div>
   <h3>التشخيص</h3>
   <pre id="diag"></pre>
